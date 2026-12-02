@@ -706,6 +706,18 @@ public class AliasList
                 return getAlias(fqti.getValue(), fqti.getFullyQualifiedTalkgroupAddress());
             }
 
+            //Match a TETRA network specific alias first
+            if(identifier instanceof TetraTalkgroupIdentifier tetra && tetra.isFullyQualified())
+            {
+                Alias alias = mFullyQualifiedTalkgroupAliasMap.get(tetra.getMcc() + "." + tetra.getMnc() + "." +
+                    tetra.getValue());
+
+                if(alias != null)
+                {
+                    return alias;
+                }
+            }
+
             return getAlias(identifier.getValue(), null);
         }
 
@@ -720,18 +732,6 @@ public class AliasList
             if(fullyQualifiedAddress != null)
             {
                 return mFullyQualifiedTalkgroupAliasMap.get(fullyQualifiedAddress);
-            }
-
-            //Match a TETRA network specific alias first
-            if(identifier instanceof TetraTalkgroupIdentifier tetra && tetra.isFullyQualified())
-            {
-                Alias alias = mFullyQualifiedTalkgroupAliasMap.get(tetra.getMcc() + "." + tetra.getMnc() + "." +
-                    tetra.getValue());
-
-                if(alias != null)
-                {
-                    return alias;
-                }
             }
 
             //Attempt to match the talkgroup value
@@ -867,6 +867,18 @@ public class AliasList
                 return getAlias(fqri.getValue(), fqri.getFullyQualifiedRadioAddress());
             }
 
+            //Match a TETRA network specific alias first
+            if(identifier instanceof TetraRadioIdentifier tetra && tetra.isFullyQualified())
+            {
+                Alias alias = mFullyQualifiedRadioAliasMap.get(tetra.getMcc() + "." + tetra.getMnc() + "." +
+                    tetra.getValue());
+
+                if(alias != null)
+                {
+                    return alias;
+                }
+            }
+
             return getAlias(identifier.getValue(), null);
         }
 
@@ -881,18 +893,6 @@ public class AliasList
             if(fullyQualifiedAddress != null)
             {
                 return mFullyQualifiedRadioAliasMap.get(fullyQualifiedAddress);
-            }
-
-            //Match a TETRA network specific alias first
-            if(identifier instanceof TetraRadioIdentifier tetra && tetra.isFullyQualified())
-            {
-                Alias alias = mFullyQualifiedRadioAliasMap.get(tetra.getMcc() + "." + tetra.getMnc() + "." +
-                    tetra.getValue());
-
-                if(alias != null)
-                {
-                    return alias;
-                }
             }
 
             //Attempt to match against the radio identifier
